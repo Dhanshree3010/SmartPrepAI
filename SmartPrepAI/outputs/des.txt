@@ -1,0 +1,44 @@
+# Notes: DES
+
+📘 Definition & Overview:
+
+- DES — a clear, exam-oriented definition with context. This paragraph explains the core idea, what the topic studies or solves, and why it matters in engineering or applied contexts.
+
+
+🔹 Key Concepts & Definitions:
+
+- 1. Des — definition, role, and relation to DES.
+- Mathematical/Physical Models — how the topic is modeled
+- Common Techniques — frequently used methods and procedures
+
+
+🔹 Detailed Explanation & Methods:
+
+- Step 1: Understand definitions, assumptions and boundary conditions.
+- Step 2: Identify governing equations or principles relevant to the topic.
+- Step 3: Reduce problems into solvable sub-problems and apply known techniques.
+- Step 4: Check units, limits, and validate results against expected behavior.
+
+
+🔹 Important Formulas & Techniques:
+
+- Worked example (conceptual): Pose a representative problem for the topic, list given data, state the approach and outline the solution steps with expected results.
+
+
+🔹 Example Problem (worked):
+
+- Worked example (conceptual): Pose a representative problem for the topic, list given data, state the approach and outline the solution steps with expected results.
+
+
+🔹 Applications & Where to Use:
+
+- List of applications: where this topic is used in industry, research, and projects; include at least 3 concrete examples and relevant roles (engineer, researcher, analyst).
+
+
+🔹 Exam Prep & Common Mistakes:
+
+- Exam preparation: key points to memorise, typical problem types, common pitfalls, and quick revision checklist. Practice problems with increasing difficulty help mastery.
+
+
+Summary:
+- Key takeaways and next learning steps.

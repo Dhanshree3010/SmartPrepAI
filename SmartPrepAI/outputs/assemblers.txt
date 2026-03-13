@@ -1,0 +1,67 @@
+# Notes: assemblers
+
+📘 **Definition & Overview:**
+In computing, assembly language (alternatively assembler language or symbolic machine code), often referred to simply as assembly and commonly abbreviated as ASM or asm, is any low-level programming language with a very strong correspondence between the instructions in the language and the architecture's machine code instructions. Assembly language usually has one statement per machine code instruction (1:1), but  constants, comments, assembler directives, symbolic labels of, e.g., memory locations, registers, and macros are generally also supported.
+The first assembly code in which a language is used to represent machine code instructions is found in Kathleen and Andrew Donald Booth's 1947 work, Coding for A.R.C.. Assembly code is converted into executable machine code by a utility program referred to as an assembler. The term "assembler" is generally attributed to Wilkes, Wheeler and Gill in their 1951 book The Preparation of Programs for an Electronic Digital Computer, who, however, used the term to mean "a program that assembles another program consisting of several sections into a single program". The conversion process is referred to as assembly, as in assembling the source code. The computational step when an assembler is processing a program is called assembly time.
+Because assembly depends on the machine code instructions, each assembly language is specific to a particular computer architecture such as x86 or ARM.
+Sometimes there is more than one assembler for the same architecture, and sometimes an assembler is specific to an operating system or to particular operating systems. Most assembly languages do not provide specific syntax for operating system calls, and most assembly languages can be used universally with any operating system, as the language provides access to all the real capabilities of the processor, upon which all system call mechanisms ultimately rest. In contrast to assembly languages, most high-level programming languages are generally po
+
+🔹 **Key Concepts & Definitions:**
+1. **Core Definition**: assemblers is a fundamental concept in engineering and science
+2. **Historical Context**: Understanding how assemblers was discovered and developed
+3. **Fundamental Principles**: Laws and rules governing assemblers
+4. **Key Variables**: Important parameters and measurements related to assemblers
+5. **Related Concepts**: Connections to other engineering topics
+
+🔹 **Detailed Explanation & Working Methods:**
+
+**Step-by-Step Approach:**
+- Step 1: Understand the fundamental definitions and assumptions
+- Step 2: Identify the governing principles and equations
+  * State all known variables and required unknowns
+  * Draw diagrams or flow charts if applicable
+- Step 3: Apply relevant theories to solve problems related to assemblers
+  * Use mathematical models and equations
+  * Perform calculations carefully
+- Step 4: Verify results and check for errors
+  * Check units and dimensions
+  * Validate results against known solutions
+  * Ensure reasonableness of answer
+
+🔹 **Important Formulas & Equations:**
+- Fundamental relationships in assemblers
+- Mathematical models for calculations
+- Standard equations used in practice
+- Derivations and proofs (if applicable)
+
+🔹 **Real-World Applications & Industry Use:**
+- **Engineering Applications**: How assemblers is applied in industry
+- **Technology**: Modern uses of assemblers in technology
+- **Industrial Examples**: Case studies and real projects
+- **Research**: Current research and innovations
+- **Problem-Solving**: Using this concept to solve engineering challenges
+
+🔹 **Common Problem Types & Solutions:**
+- **Computational Problems**: Calculations involving assemblers
+- **Design Problems**: Designing systems using assemblers
+- **Analysis Problems**: Analyzing existing systems
+- **Troubleshooting**: Identifying and fixing issues
+- **Optimization**: Maximizing efficiency with assemblers
+
+🔹 **Exam Preparation & Study Tips:**
+- **Key Formulas to Memorize**: Essential equations and constants
+- **Common Question Types**: What examiners typically ask
+- **Important Definitions**: Critical terminology
+- **Practice Problems**: Types of problems likely to appear
+- **Common Mistakes**: What students often get wrong (AVOID THESE!)
+- **Quick Revision**: Fast recap of important points
+
+---
+
+**🎯 Summary:**
+assemblers is a critical concept for understanding modern engineering systems. Students should focus on understanding the fundamental principles, memorizing key formulas, and practicing problem-solving. For exam success, revise definitions carefully and work through past exam questions to understand the types of problems that appear.
+
+---
+
+**Sources & References:**
+- https://en.wikipedia.org

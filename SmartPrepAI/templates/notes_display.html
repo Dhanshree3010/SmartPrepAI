@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Notes - SmartPrep AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>SmartPrep AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="/notes" class="nav-link active">
+                    <i class="fas fa-book"></i> Notes
+                </a>
+                <a href="/syllabus-topics" class="nav-link">
+                    <i class="fas fa-list"></i> Topics
+                </a>
+                <a href="/progress" class="nav-link">
+                    <i class="fas fa-chart-line"></i> Progress
+                </a>
+                <a href="/chats" class="nav-link">
+                    <i class="fas fa-comments"></i> Chat
+                </a>
+                <a href="/logout" class="nav-link logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notes Display Container -->
+    <div style="min-height: 100vh; padding-top: 70px; background: var(--bg-gradient);">
+        <div style="max-width: 900px; margin: 0 auto; padding: 2rem;">
+            {% if notes and notes.strip() %}
+                <!-- Notes Card -->
+                <div class="card">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);">
+                                <i class="fas fa-book-open" style="font-size: 1.25rem;"></i>
+                            </div>
+                            <div>
+                                <h1 style="font-size: 2rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem 0;">
+                                    {{ topic or "Study Notes" }}
+                                </h1>
+                                <p style="color: var(--text-secondary); margin: 0; font-size: 0.875rem;">
+                                    AI-generated study material
+                                </p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: white; padding: 0.5rem 1rem; border-radius: 1.5rem; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 0.25rem; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);">
+                                <i class="fas fa-robot"></i>
+                                AI Generated
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="notes-content" style="background: rgba(255, 255, 255, 0.05); border-radius: 1rem; padding: 2rem; margin-bottom: 2rem; border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+                        {% autoescape false %}
+                        {{ notes | safe }}
+                        {% endautoescape %}
+                    </div>
+
+                    <!-- Follow-up Question Section -->
+                    <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), #8b5cf6); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3 style="color: var(--text-primary); margin: 0; font-size: 1.25rem; font-weight: 600;">
+                                Ask a Follow-up Question
+                            </h3>
+                        </div>
+
+                        <form method="POST" style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <input
+                                    type="text"
+                                    name="followup"
+                                    placeholder="Ask a doubt or request clarification..."
+                                    required
+                                    style="flex: 1; padding: 1rem 1.25rem; border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 1rem; background: rgba(255, 255, 255, 0.9); color: var(--text-primary); font-size: 1rem; transition: all 0.3s ease; backdrop-filter: blur(10px);"
+                                    onfocus="this.style.borderColor = 'var(--primary)'; this.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.1)';"
+                                    onblur="this.style.borderColor = 'rgba(255, 255, 255, 0.2)'; this.style.boxShadow = 'none';"
+                                >
+                                <button type="submit" class="btn btn-primary" style="height: 50px; width: 120px; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Ask
+                                </button>
+                            </div>
+                        </form>
+
+                        {% if followup_answer %}
+                            <div style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05)); padding: 1.5rem; border-radius: 1rem; border-left: 4px solid var(--accent); border: 1px solid rgba(34, 197, 94, 0.2); animation: fadeIn 0.5s ease;">
+                                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                                    <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--accent), #22c55e); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <h4 style="color: var(--accent); margin: 0; font-size: 1.125rem; font-weight: 600;">
+                                        AI Answer
+                                    </h4>
+                                </div>
+                                <p style="color: var(--text-primary); line-height: 1.6; margin: 0; font-size: 1rem;">{{ followup_answer }}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; margin-top: 2rem;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+                            <button class="btn" onclick="window.print()" style="display: flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text-primary); padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.2s ease;" onmouseover="this.style.background = 'rgba(255, 255, 255, 0.2)'" onmouseout="this.style.background = 'rgba(255, 255, 255, 0.1)'">
+                                <i class="fas fa-print"></i>
+                                Print Notes
+                            </button>
+
+                            {% if topic %}
+                                <form method="post" action="/mark-topic" style="display: inline;">
+                                    <input type="hidden" name="topic" value="{{ topic }}">
+                                    <button type="submit" class="btn btn-primary" style="display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);">
+                                        <i class="fas fa-check"></i>
+                                        Mark Completed
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            <a href="/dashboard" class="btn" style="display: flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text-primary); padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.2s ease; text-decoration: none;" onmouseover="this.style.background = 'rgba(255, 255, 255, 0.2)'" onmouseout="this.style.background = 'rgba(255, 255, 255, 0.1)'">
+                                <i class="fas fa-home"></i>
+                                Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Empty State -->
+                <div class="card" style="text-align: center; padding: 4rem 2rem;">
+                    {% if topic %}
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);">
+                            <i class="fas fa-book-open" style="font-size: 2rem; color: white;"></i>
+                        </div>
+                        <h2 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.75rem; font-weight: 600;">{{ topic }}</h2>
+                        <p style="color: var(--text-secondary); font-size: 1.125rem; margin-bottom: 1rem; line-height: 1.6;">
+                            Notes not found or still loading...
+                        </p>
+                        <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem;">
+                            Try generating notes again or check your internet connection.
+                        </p>
+                        <a href="/notes" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Notes
+                        </a>
+                    {% else %}
+                        <div style="width: 60px; height: 60px; border: 3px solid rgba(255, 255, 255, 0.2); border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 2rem;"></div>
+                        <p style="color: var(--text-primary); font-size: 1.25rem; font-weight: 500;">Loading your notes...</p>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">Please wait while we prepare your study material</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .notes-content {
+            line-height: 1.7;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .notes-content h1, .notes-content h2, .notes-content h3,
+        .notes-content h4, .notes-content h5, .notes-content h6 {
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .notes-content h1 { font-size: 1.75rem; }
+        .notes-content h2 { font-size: 1.5rem; }
+        .notes-content h3 { font-size: 1.25rem; }
+
+        .notes-content p {
+            margin-bottom: 1rem;
+        }
+
+        .notes-content ul, .notes-content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .notes-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-content code {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.875rem;
+        }
+
+        .notes-content pre {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .notes-content pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .notes-content blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        @media print {
+            body { background: white !important; }
+            nav, .notes-actions { display: none !important; }
+            .card { box-shadow: none !important; background: white !important; border: none !important; }
+            .notes-content { font-size: 12pt !important; line-height: 1.4 !important; background: white !important; }
+        }
+
+        @media (max-width: 768px) {
+            .notes-content {
+                padding: 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            .notes-content h1 { font-size: 1.5rem; }
+            .notes-content h2 { font-size: 1.25rem; }
+        }
+    </style>
+</body>
+</html>

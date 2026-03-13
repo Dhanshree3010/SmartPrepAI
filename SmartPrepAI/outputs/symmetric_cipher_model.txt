@@ -1,0 +1,65 @@
+# Notes: symmetric cipher model
+
+📘 **Definition & Overview:**
+In cryptography, a block cipher is a deterministic algorithm that operates on fixed-length groups of bits, called blocks. Block ciphers are the elementary building blocks of many cryptographic protocols. They are ubiquitous in the storage and exchange of data, where such data is secured and authenticated via encryption.
+A block cipher uses blocks as an unvarying transformation. Even a secure block cipher is suitable for the encryption of only a single block of data at a time, using a fixed key. A multitude of modes of operation have been designed to allow their repeated use in a secure way to achieve the other security goals of confidentiality and authenticity. However, block ciphers may also feature as building blocks in other cryptographic protocols, such as universal hash functions and pseudorandom number generators.
+
+🔹 **Key Concepts & Definitions:**
+1. **Core Definition**: symmetric cipher model is a fundamental concept in engineering and science
+2. **Historical Context**: Understanding how symmetric cipher model was discovered and developed
+3. **Fundamental Principles**: Laws and rules governing symmetric cipher model
+4. **Key Variables**: Important parameters and measurements related to symmetric cipher model
+5. **Related Concepts**: Connections to other engineering topics
+
+🔹 **Detailed Explanation & Working Methods:**
+
+**Step-by-Step Approach:**
+- Step 1: Understand the fundamental definitions and assumptions
+- Step 2: Identify the governing principles and equations
+  * State all known variables and required unknowns
+  * Draw diagrams or flow charts if applicable
+- Step 3: Apply relevant theories to solve problems related to symmetric cipher model
+  * Use mathematical models and equations
+  * Perform calculations carefully
+- Step 4: Verify results and check for errors
+  * Check units and dimensions
+  * Validate results against known solutions
+  * Ensure reasonableness of answer
+
+🔹 **Important Formulas & Equations:**
+- Fundamental relationships in symmetric cipher model
+- Mathematical models for calculations
+- Standard equations used in practice
+- Derivations and proofs (if applicable)
+
+🔹 **Real-World Applications & Industry Use:**
+- **Engineering Applications**: How symmetric cipher model is applied in industry
+- **Technology**: Modern uses of symmetric cipher model in technology
+- **Industrial Examples**: Case studies and real projects
+- **Research**: Current research and innovations
+- **Problem-Solving**: Using this concept to solve engineering challenges
+
+🔹 **Common Problem Types & Solutions:**
+- **Computational Problems**: Calculations involving symmetric cipher model
+- **Design Problems**: Designing systems using symmetric cipher model
+- **Analysis Problems**: Analyzing existing systems
+- **Troubleshooting**: Identifying and fixing issues
+- **Optimization**: Maximizing efficiency with symmetric cipher model
+
+🔹 **Exam Preparation & Study Tips:**
+- **Key Formulas to Memorize**: Essential equations and constants
+- **Common Question Types**: What examiners typically ask
+- **Important Definitions**: Critical terminology
+- **Practice Problems**: Types of problems likely to appear
+- **Common Mistakes**: What students often get wrong (AVOID THESE!)
+- **Quick Revision**: Fast recap of important points
+
+---
+
+**🎯 Summary:**
+symmetric cipher model is a critical concept for understanding modern engineering systems. Students should focus on understanding the fundamental principles, memorizing key formulas, and practicing problem-solving. For exam success, revise definitions carefully and work through past exam questions to understand the types of problems that appear.
+
+---
+
+**Sources & References:**
+- https://en.wikipedia.org

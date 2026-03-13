@@ -1,0 +1,148 @@
+# Notes: cryptographic hash functions
+
+📘 **Definition & Overview:**
+A cryptographic hash function (CHF) is a hash algorithm (a map of an arbitrary binary string to a binary string with a fixed size of 
+  
+    
+      
+        n
+      
+    
+    {\displaystyle n}
+  
+ bits) that has special properties desirable for a cryptographic application:
+
+the probability of a particular 
+  
+    
+      
+        n
+      
+    
+    {\displaystyle n}
+  
+-bit output result (hash value) for a random input string ("message") is 
+  
+    
+      
+        
+          2
+          
+            −
+            n
+          
+        
+      
+    
+    {\displaystyle 2^{-n}}
+  
+ (as for any good hash), so the hash value can be used as a representative of the message;
+finding an input string that matches a given hash value (a pre-image) is infeasible, assuming all input strings are equally likely.  The resistance to such search is quantified as security strength: a cryptographic hash with 
+  
+    
+      
+        n
+      
+    
+    {\displaystyle n}
+  
+ bits of hash value is expected to have a preimage resistance strength of 
+  
+    
+      
+        n
+      
+    
+    {\displaystyle n}
+  
+ bits, unless the space of possible input values is significantly smaller than 
+  
+    
+      
+        
+          2
+          
+            n
+          
+        
+      
+    
+    {\displaystyle 2^{n}}
+  
+ (a practical example can be found in § Attacks on hashed passwords);
+a second preimage resistance strength, with the same expectations, refers to a similar problem of finding a second message that matches the given hash value when one message is already known;
+finding any pair of different messages that yield the same hash value (a collision) is also infeasible: a cryptographic hash is expected to have a collision resistance strength of 
+  
+    
+      
+        n
+        
+          /
+        
+        2
+      
+    
+    {\displaystyle n/2}
+  
+ bits (lower because of the birthday paradox).
+Cryptographic hash functions have many information-security applications, notably in digital signatures, me
+
+🔹 **Key Concepts & Definitions:**
+1. **Core Definition**: cryptographic hash functions is a fundamental concept in engineering and science
+2. **Historical Context**: Understanding how cryptographic hash functions was discovered and developed
+3. **Fundamental Principles**: Laws and rules governing cryptographic hash functions
+4. **Key Variables**: Important parameters and measurements related to cryptographic hash functions
+5. **Related Concepts**: Connections to other engineering topics
+
+🔹 **Detailed Explanation & Working Methods:**
+
+**Step-by-Step Approach:**
+- Step 1: Understand the fundamental definitions and assumptions
+- Step 2: Identify the governing principles and equations
+  * State all known variables and required unknowns
+  * Draw diagrams or flow charts if applicable
+- Step 3: Apply relevant theories to solve problems related to cryptographic hash functions
+  * Use mathematical models and equations
+  * Perform calculations carefully
+- Step 4: Verify results and check for errors
+  * Check units and dimensions
+  * Validate results against known solutions
+  * Ensure reasonableness of answer
+
+🔹 **Important Formulas & Equations:**
+- Fundamental relationships in cryptographic hash functions
+- Mathematical models for calculations
+- Standard equations used in practice
+- Derivations and proofs (if applicable)
+
+🔹 **Real-World Applications & Industry Use:**
+- **Engineering Applications**: How cryptographic hash functions is applied in industry
+- **Technology**: Modern uses of cryptographic hash functions in technology
+- **Industrial Examples**: Case studies and real projects
+- **Research**: Current research and innovations
+- **Problem-Solving**: Using this concept to solve engineering challenges
+
+🔹 **Common Problem Types & Solutions:**
+- **Computational Problems**: Calculations involving cryptographic hash functions
+- **Design Problems**: Designing systems using cryptographic hash functions
+- **Analysis Problems**: Analyzing existing systems
+- **Troubleshooting**: Identifying and fixing issues
+- **Optimization**: Maximizing efficiency with cryptographic hash functions
+
+🔹 **Exam Preparation & Study Tips:**
+- **Key Formulas to Memorize**: Essential equations and constants
+- **Common Question Types**: What examiners typically ask
+- **Important Definitions**: Critical terminology
+- **Practice Problems**: Types of problems likely to appear
+- **Common Mistakes**: What students often get wrong (AVOID THESE!)
+- **Quick Revision**: Fast recap of important points
+
+---
+
+**🎯 Summary:**
+cryptographic hash functions is a critical concept for understanding modern engineering systems. Students should focus on understanding the fundamental principles, memorizing key formulas, and practicing problem-solving. For exam success, revise definitions carefully and work through past exam questions to understand the types of problems that appear.
+
+---
+
+**Sources & References:**
+- https://en.wikipedia.org

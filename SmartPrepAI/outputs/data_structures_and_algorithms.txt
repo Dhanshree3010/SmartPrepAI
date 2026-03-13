@@ -1,0 +1,75 @@
+# Notes: data structures & algorithms
+
+📘 **Definition & Overview:**
+In computer science, a data structure is a data organization and storage format that is usually chosen for efficient access to data. More precisely, a data structure is a collection of data values, the relationships among them, and the functions or operations that can be applied to the data, i.e., it is an algebraic structure about data.
+
+
+
+🔹 **Key Concepts & Definitions:**
+1. **Core Definition**: data structures & algorithms is a fundamental concept in engineering and science
+2. **Historical Context**: Understanding how data structures & algorithms was discovered and developed
+3. **Fundamental Principles**: Laws and rules governing data structures & algorithms
+4. **Key Variables**: Important parameters and measurements related to data structures & algorithms
+5. **Related Concepts**: Connections to other engineering topics
+
+🔹 **Detailed Explanation & Working Methods:**
+
+**Step-by-Step Approach:**
+- Step 1: Understand the fundamental definitions and assumptions
+- Step 2: Identify the governing principles and equations
+  * State all known variables and required unknowns
+  * Draw diagrams or flow charts if applicable
+- Step 3: Apply relevant theories to solve problems related to data structures & algorithms
+  * Use mathematical models and equations
+  * Perform calculations carefully
+- Step 4: Verify results and check for errors
+  * Check units and dimensions
+  * Validate results against known solutions
+  * Ensure reasonableness of answer
+
+🔹 **Important Formulas & Equations:**
+- Fundamental relationships in data structures & algorithms
+- Mathematical models for calculations
+- Standard equations used in practice
+- Derivations and proofs (if applicable)
+
+🔹 **Real-World Applications & Industry Use:**
+- **Engineering Applications**: How data structures & algorithms is applied in industry
+- **Technology**: Modern uses of data structures & algorithms in technology
+- **Industrial Examples**: Case studies and real projects
+- **Research**: Current research and innovations
+- **Problem-Solving**: Using this concept to solve engineering challenges
+
+🔹 **Common Problem Types & Solutions:**
+- **Computational Problems**: Calculations involving data structures & algorithms
+- **Design Problems**: Designing systems using data structures & algorithms
+- **Analysis Problems**: Analyzing existing systems
+- **Troubleshooting**: Identifying and fixing issues
+- **Optimization**: Maximizing efficiency with data structures & algorithms
+
+🔹 **Exam Preparation & Study Tips:**
+- **Key Formulas to Memorize**: Essential equations and constants
+- **Common Question Types**: What examiners typically ask
+- **Important Definitions**: Critical terminology
+- **Practice Problems**: Types of problems likely to appear
+- **Common Mistakes**: What students often get wrong (AVOID THESE!)
+- **Quick Revision**: Fast recap of important points
+
+---
+
+**📚 Detailed Notes from Course Materials:**
+
+📘 Overview:
+- Arrays, linked lists, stacks, queues, trees, graphs, hashing and complexity analysis.
+
+🔹 Key Algorithms:
+- Traversals, sorting, search (binary search), BFS/DFS, Dijkstra.
+
+🔹 Tips:
+- Practice coding variations and analyze time/space complexity.
+
+
+---
+
+**🎯 Summary:**
+data structures & algorithms is a critical concept for understanding modern engineering systems. Students should focus on understanding the fundamental principles, memorizing key formulas, and practicing problem-solving. For exam success, revise definitions carefully and work through past exam questions to understand the types of problems that appear.

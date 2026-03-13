@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Notes - SmartPrep AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>SmartPrep AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="/notes" class="nav-link active">
+                    <i class="fas fa-book"></i> Notes
+                </a>
+                <a href="/syllabus-topics" class="nav-link">
+                    <i class="fas fa-list"></i> Topics
+                </a>
+                <a href="/progress" class="nav-link">
+                    <i class="fas fa-chart-line"></i> Progress
+                </a>
+                <a href="/chats" class="nav-link">
+                    <i class="fas fa-comments"></i> Chat
+                </a>
+                <a href="/logout" class="nav-link logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notes Container -->
+    <div class="notes-container">
+        <div class="dashboard-header" style="text-align: center; margin-bottom: 3rem;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);">
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <h1 class="dashboard-title">Generate Study Notes</h1>
+            <p class="dashboard-subtitle">Enter a topic or upload your syllabus, and AI will generate comprehensive study notes</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <div style="display: flex; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                <button class="tab-btn active" onclick="switchTab('topic-tab')" style="flex: 1; padding: 1.25rem; background: none; border: none; color: var(--text-primary); font-weight: 600; cursor: pointer; transition: all 0.3s ease; position: relative;">
+                    <i class="fas fa-keyboard" style="margin-right: 0.5rem;"></i>
+                    Enter Topic
+                    <div class="tab-indicator" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.3s ease;"></div>
+                </button>
+                <button class="tab-btn" onclick="switchTab('syllabus-tab')" style="flex: 1; padding: 1.25rem; background: none; border: none; color: var(--text-secondary); font-weight: 600; cursor: pointer; transition: all 0.3s ease; position: relative;">
+                    <i class="fas fa-image" style="margin-right: 0.5rem;"></i>
+                    Upload Syllabus
+                    <div class="tab-indicator" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.3s ease;"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Topic Tab -->
+        <div id="topic-tab" class="tab-content active">
+            <div class="notes-form">
+                <div style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(14, 165, 233, 0.1)); padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem; border: 1px solid rgba(37, 99, 235, 0.2);">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 600; color: var(--text-primary); margin: 0 0 0.25rem 0;">AI-Powered Note Generation</h4>
+                            <p style="color: var(--text-secondary); margin: 0; font-size: 0.875rem;">Enter any topic from your curriculum. The AI will generate detailed, structured study notes suitable for exam preparation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="POST" style="animation: fadeInUp 0.6s ease-out;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div class="form-group">
+                            <label class="form-label" for="branch">
+                                <i class="fas fa-code-branch" style="margin-right: 0.5rem; color: var(--primary);"></i>
+                                Branch (Optional)
+                            </label>
+                            <select id="branch" name="branch" class="form-input">
+                                <option value="">Select branch</option>
+                                <option value="Computer" {% if session.get('branch')=='Computer' %}selected{% endif %}>Computer</option>
+                                <option value="IT" {% if session.get('branch')=='IT' %}selected{% endif %}>IT</option>
+                                <option value="Civil" {% if session.get('branch')=='Civil' %}selected{% endif %}>Civil</option>
+                                <option value="Mechanical" {% if session.get('branch')=='Mechanical' %}selected{% endif %}>Mechanical</option>
+                                <option value="Electrical" {% if session.get('branch')=='Electrical' %}selected{% endif %}>Electrical</option>
+                                <option value="EXTC" {% if session.get('branch')=='EXTC' %}selected{% endif %}>EXTC</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="semester">
+                                <i class="fas fa-calendar-alt" style="margin-right: 0.5rem; color: var(--primary);"></i>
+                                Semester (Optional)
+                            </label>
+                            <select id="semester" name="semester" class="form-input">
+                                <option value="">Select semester</option>
+                                <option value="III" {% if session.get('semester')=='III' %}selected{% endif %}>III</option>
+                                <option value="IV" {% if session.get('semester')=='IV' %}selected{% endif %}>IV</option>
+                                <option value="V" {% if session.get('semester')=='V' %}selected{% endif %}>V</option>
+                                <option value="VI" {% if session.get('semester')=='VI' %}selected{% endif %}>VI</option>
+                                <option value="VII" {% if session.get('semester')=='VII' %}selected{% endif %}>VII</option>
+                                <option value="VIII" {% if session.get('semester')=='VIII' %}selected{% endif %}>VIII</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="module">
+                            <i class="fas fa-cubes" style="margin-right: 0.5rem; color: var(--primary);"></i>
+                            Module (Optional)
+                        </label>
+                        <input type="text" id="module" name="module" placeholder="e.g., Data Structures, Thermodynamics" value="{{ session.get('module','') }}" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="topic">
+                            <i class="fas fa-book" style="margin-right: 0.5rem; color: var(--primary);"></i>
+                            Topic Name
+                        </label>
+                        <input type="text" id="topic" name="topic"
+                               placeholder="e.g., Block Cipher, Photosynthesis, Calculus, Machine Learning..."
+                               required
+                               autocomplete="off"
+                               value="{{ session.get('topic','') }}"
+                               class="form-input"
+                               style="font-size: 1.1rem; padding: 1rem 1.25rem;">
+                        <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; display: block;">
+                            Enter any academic topic and our AI will create comprehensive study notes
+                        </small>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2.5rem;">
+                        <button type="submit" class="btn btn-primary btn-full" style="position: relative; overflow: hidden;">
+                            <span style="position: relative; z-index: 2;">
+                                <i class="fas fa-wand-magic-sparkles" style="margin-right: 0.5rem;"></i>
+                                Generate AI Notes
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Syllabus Tab -->
+        <div id="syllabus-tab" class="tab-content">
+            <div class="notes-form">
+                <div style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(99, 102, 241, 0.1)); padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem; border: 1px solid rgba(34, 197, 94, 0.2);">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--secondary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 600; color: var(--text-primary); margin: 0 0 0.25rem 0;">Smart Syllabus Upload</h4>
+                            <p style="color: var(--text-secondary); margin: 0; font-size: 0.875rem;">Take a photo of your course syllabus or upload an image. The AI will extract text and generate detailed notes based on it.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data" style="animation: fadeInUp 0.6s ease-out;">
+                    <div class="form-group">
+                        <label class="form-label" for="topic-syllabus">
+                            <i class="fas fa-book" style="margin-right: 0.5rem; color: var(--secondary);"></i>
+                            Main Topic (Optional)
+                        </label>
+                        <input type="text" id="topic-syllabus" name="topic_syllabus"
+                               placeholder="What topic should these notes focus on?"
+                               autocomplete="off"
+                               class="form-input">
+                        <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; display: block;">
+                            Specify a particular topic if you want focused notes from the syllabus
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="syllabus-image">
+                            <i class="fas fa-image" style="margin-right: 0.5rem; color: var(--secondary);"></i>
+                            Upload Syllabus Photo
+                        </label>
+                        <div id="upload-area" class="upload-area" onclick="document.getElementById('syllabus-image').click()">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">
+                                <strong>Click to upload or drag and drop</strong>
+                                <br>
+                                <small>PNG, JPG, GIF up to 10MB</small>
+                            </div>
+                            <div id="file-info" style="margin-top: 1rem; color: var(--primary); font-weight: 500;"></div>
+                            <input type="file" id="syllabus-image" name="syllabus_image" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2.5rem;">
+                        <button type="submit" id="upload-btn" class="btn btn-secondary btn-full" disabled style="position: relative; overflow: hidden;">
+                            <span style="position: relative; z-index: 2;">
+                                <i class="fas fa-wand-magic-sparkles" style="margin-right: 0.5rem;"></i>
+                                Generate from Image
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="text-align: center; margin-top: 3rem;">
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Need inspiration?</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/syllabus-topics" class="btn" style="background: rgba(37, 99, 235, 0.1); color: var(--primary); border: 1px solid rgba(37, 99, 235, 0.2);">
+                    <i class="fas fa-search" style="margin-right: 0.5rem;"></i>
+                    Browse Topics
+                </a>
+                <a href="/chats" class="btn" style="background: rgba(34, 197, 94, 0.1); color: var(--secondary); border: 1px solid rgba(34, 197, 94, 0.2);">
+                    <i class="fas fa-comments" style="margin-right: 0.5rem;"></i>
+                    Ask AI Tutor
+                </a>
+                <a href="/progress" class="btn" style="background: rgba(99, 102, 241, 0.1); color: var(--accent); border: 1px solid rgba(99, 102, 241, 0.2);">
+                    <i class="fas fa-chart-line" style="margin-right: 0.5rem;"></i>
+                    View Progress
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Deactivate all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.color = 'var(--text-secondary)';
+                btn.querySelector('.tab-indicator').style.width = '0';
+            });
+
+            // Show selected tab and activate button
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+            event.currentTarget.style.color = 'var(--text-primary)';
+            event.currentTarget.querySelector('.tab-indicator').style.width = '60%';
+        }
+
+        // File upload functionality
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('syllabus-image');
+        const fileInfo = document.getElementById('file-info');
+        const uploadBtn = document.getElementById('upload-btn');
+
+        // Click to upload
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Drag and drop functionality
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            uploadArea.style.borderColor = 'var(--primary)';
+            uploadArea.style.background = 'linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.05))';
+            uploadArea.style.transform = 'scale(1.02)';
+        }
+
+        function unhighlight(e) {
+            uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.18)';
+            uploadArea.style.background = 'rgba(255, 255, 255, 0.5)';
+            uploadArea.style.transform = 'scale(1)';
+        }
+
+        uploadArea.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+
+            if (files.length > 0) {
+                fileInput.files = files;
+                updateFileInfo(files[0]);
+            }
+        }
+
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                updateFileInfo(this.files[0]);
+            }
+        });
+
+        function updateFileInfo(file) {
+            const fileSize = (file.size / 1024 / 1024).toFixed(2);
+            fileInfo.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-file-image" style="color: var(--secondary);"></i>
+                    <span>${file.name}</span>
+                    <span style="color: var(--text-muted); font-size: 0.75rem;">(${fileSize} MB)</span>
+                </div>
+            `;
+            uploadBtn.disabled = false;
+            uploadBtn.style.background = 'linear-gradient(135deg, var(--secondary), var(--secondary-hover))';
+        }
+
+        // Form submission animation
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalHTML = submitBtn.innerHTML;
+
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i> Generating...';
+                submitBtn.disabled = true;
+
+                // Re-enable after 5 seconds (in case of error)
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalHTML;
+                    submitBtn.disabled = false;
+                }, 5000);
+            });
+        });
+
+        // Initialize tab indicators
+        document.addEventListener('DOMContentLoaded', function() {
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab) {
+                activeTab.querySelector('.tab-indicator').style.width = '60%';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+flask
+streamlit
+scikit-learn
+pandas
+numpy
+plotly
+python-dotenv
+
+# OCR support (optional but improves image upload feature)
+pillow
+pytesseract
+PyPDF2
+
+# Optional AI packages for local fallback (install if you plan to use local generator)
+transformers
+torch
+python-dotenv
+# Optional: cloud client (install if you will use Gemini cloud)
+google-generativeai

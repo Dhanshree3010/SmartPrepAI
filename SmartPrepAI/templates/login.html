@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SmartPrep AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>SmartPrep AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="/register" class="nav-link">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form Container -->
+    <div class="form-container" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); position: relative; overflow: hidden;">
+        <!-- Background Shapes -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; z-index: 1;">
+            <div style="position: absolute; width: 300px; height: 300px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; top: 10%; left: 10%; animation: float 6s ease-in-out infinite;"></div>
+            <div style="position: absolute; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; top: 60%; right: 10%; animation: float 8s ease-in-out infinite; animation-delay: 2s;"></div>
+            <div style="position: absolute; width: 150px; height: 150px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; bottom: 20%; left: 20%; animation: float 7s ease-in-out infinite; animation-delay: 4s;"></div>
+        </div>
+
+        <div class="form-card" style="position: relative; z-index: 2; max-width: 450px;">
+            <div class="form-header">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);">
+                        <i class="fas fa-brain" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                </div>
+                <h1 class="form-title">Welcome Back! 👋</h1>
+                <p class="form-subtitle">Sign in to access your AI-powered productivity tools</p>
+            </div>
+
+            {% if error %}
+                <div style="background: rgba(239, 68, 68, 0.1); color: #dc2626; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; border: 1px solid rgba(239, 68, 68, 0.2); font-size: 0.875rem; backdrop-filter: blur(10px);">
+                    <i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;"></i>
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" style="animation: fadeInUp 0.8s ease-out;">
+                <div class="form-group">
+                    <label class="form-label" for="username">
+                        <i class="fas fa-user" style="margin-right: 0.5rem; color: var(--primary);"></i>
+                        Username
+                    </label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-input"
+                        placeholder="Enter your username"
+                        required
+                        value="{{ request.form.username if request.form.username else '' }}"
+                        style="transition: all 0.3s ease;"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        <i class="fas fa-lock" style="margin-right: 0.5rem; color: var(--primary);"></i>
+                        Password
+                    </label>
+                    <div style="position: relative;">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="Enter your password"
+                            required
+                            style="padding-right: 3rem; transition: all 0.3s ease;"
+                        >
+                        <button
+                            type="button"
+                            onclick="togglePassword()"
+                            style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0.25rem; transition: color 0.2s ease;"
+                            onmouseover="this.style.color = 'var(--primary)'"
+                            onmouseout="this.style.color = 'var(--text-muted)'"
+                        >
+                            <i id="password-icon" class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); cursor: pointer;">
+                        <input type="checkbox" id="remember" name="remember" style="accent-color: var(--primary);">
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" style="position: relative; overflow: hidden;">
+                    <span style="position: relative; z-index: 2;">
+                        <i class="fas fa-sign-in-alt" style="margin-right: 0.5rem;"></i>
+                        Sign In to SmartPrep AI
+                    </span>
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                    Don't have an account?
+                    <a href="/register" style="color: var(--secondary); text-decoration: none; font-weight: 600; transition: color 0.2s ease;" onmouseover="this.style.color = '#16a34a'" onmouseout="this.style.color = 'var(--secondary)'">
+                        Create one here
+                    </a>
+                </p>
+
+                <div style="display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0;">
+                    <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.2);"></div>
+                    <span style="color: rgba(255, 255, 255, 0.6); font-size: 0.875rem;">or</span>
+                    <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.2);"></div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; background: rgba(255, 255, 255, 0.1); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; backdrop-filter: blur(10px);" onmouseover="this.style.background = 'rgba(255, 255, 255, 0.2)'; this.style.transform = 'scale(1.05)'" onmouseout="this.style.background = 'rgba(255, 255, 255, 0.1)'; this.style.transform = 'scale(1)'">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; background: rgba(255, 255, 255, 0.1); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; backdrop-filter: blur(10px);" onmouseover="this.style.background = 'rgba(255, 255, 255, 0.2)'; this.style.transform = 'scale(1.05)'" onmouseout="this.style.background = 'rgba(255, 255, 255, 0.1)'; this.style.transform = 'scale(1)'">
+                        <i class="fab fa-github"></i>
+                    </button>
+                    <button style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; background: rgba(255, 255, 255, 0.1); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; backdrop-filter: blur(10px);" onmouseover="this.style.background = 'rgba(255, 255, 255, 0.2)'; this.style.transform = 'scale(1.05)'" onmouseout="this.style.background = 'rgba(255, 255, 255, 0.1)'; this.style.transform = 'scale(1)'">
+                        <i class="fab fa-microsoft"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle functionality
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('password-icon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.className = 'fas fa-eye';
+            }
+        }
+
+        // Add focus animations
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Add loading animation to submit button
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i> Signing In...';
+            submitBtn.disabled = true;
+
+            // Re-enable after 3 seconds (in case of error)
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

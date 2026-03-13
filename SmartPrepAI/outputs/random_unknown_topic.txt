@@ -1,0 +1,62 @@
+# Notes: random unknown topic
+
+📘 **Definition & Overview:**
+In cryptography, a random oracle is an oracle (a theoretical black box) that responds to every unique query with a (truly) random response chosen uniformly from its output domain. If a query is repeated, it responds the  same way every time that query is submitted.
+Stated differently, a random oracle is a mathematical function chosen uniformly at random, that is, a function mapping each possible query to a (fixed) random response from its output domain.
+Random oracles first appeared in the context of complexity theory, in which they were used to argue that complexity class separations may face relativization barriers, with the most prominent case being the P vs NP problem, two classes shown in 1981 to be distinct relative to a random oracle almost surely. They made their way into cryptography by the publication of Mihir Bellare and Phillip Rogaway in 1993, which introduced them as a formal cryptographic model to be used in reduction proofs.
+They are typically used when the proof cannot
+
+🔹 **Key Concepts & Definitions:**
+1. **Core Definition**: random unknown topic is a fundamental concept in engineering and science
+2. **Historical Context**: Understanding how random unknown topic was discovered and developed
+3. **Fundamental Principles**: Laws and rules governing random unknown topic
+4. **Key Variables**: Important parameters and measurements related to random unknown topic
+5. **Related Concepts**: Connections to other engineering topics
+
+🔹 **Detailed Explanation & Working Methods:**
+
+**Step-by-Step Approach:**
+- Step 1: Understand the fundamental definitions and assumptions
+- Step 2: Identify the governing principles and equations
+  * State all known variables and required unknowns
+  * Draw diagrams or flow charts if applicable
+- Step 3: Apply relevant theories to solve problems related to random unknown topic
+  * Use mathematical models and equations
+  * Perform calculations carefully
+- Step 4: Verify results and check for errors
+  * Check units and dimensions
+  * Validate results against known solutions
+  * Ensure reasonableness of answer
+
+🔹 **Important Formulas & Equations:**
+- Fundamental relationships in random unknown topic
+- Mathematical models for calculations
+- Standard equations used in practice
+- Derivations and proofs (if applicable)
+
+🔹 **Real-World Applications & Industry Use:**
+- **Engineering Applications**: How random unknown topic is applied in industry
+- **Technology**: Modern uses of random unknown topic in technology
+- **Industrial Examples**: Case studies and real projects
+- **Research**: Current research and innovations
+- **Problem-Solving**: Using this concept to solve engineering challenges
+
+🔹 **Common Problem Types & Solutions:**
+- **Computational Problems**: Calculations involving random unknown topic
+- **Design Problems**: Designing systems using random unknown topic
+- **Analysis Problems**: Analyzing existing systems
+- **Troubleshooting**: Identifying and fixing issues
+- **Optimization**: Maximizing efficiency with random unknown topic
+
+🔹 **Exam Preparation & Study Tips:**
+- **Key Formulas to Memorize**: Essential equations and constants
+- **Common Question Types**: What examiners typically ask
+- **Important Definitions**: Critical terminology
+- **Practice Problems**: Types of problems likely to appear
+- **Common Mistakes**: What students often get wrong (AVOID THESE!)
+- **Quick Revision**: Fast recap of important points
+
+---
+
+**🎯 Summary:**
+random unknown topic is a critical concept for understanding modern engineering systems. Students should focus on understanding the fundamental principles, memorizing key formulas, and practicing problem-solving. For exam success, revise definitions carefully and work through past exam questions to understand the types of problems that appear.

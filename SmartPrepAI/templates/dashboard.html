@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SmartPrep AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>SmartPrep AI</span>
+            </div>
+            <div class="nav-links">
+                <button id="sidebar-toggle" class="nav-link" style="background: none; border: none; cursor: pointer;">
+                    <i class="fas fa-bars"></i> Menu
+                </button>
+                <a href="/logout" class="nav-link logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="sidebar-link active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/notes" class="sidebar-link">
+                <i class="fas fa-book"></i>
+                <span>Generate Notes</span>
+            </a>
+            <a href="/chats" class="sidebar-link">
+                <i class="fas fa-comments"></i>
+                <span>AI Chat</span>
+            </a>
+            <a href="/syllabus-topics" class="sidebar-link">
+                <i class="fas fa-list"></i>
+                <span>Browse Topics</span>
+            </a>
+            <a href="/progress" class="sidebar-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="/syllabus_ask" class="sidebar-link">
+                <i class="fas fa-upload"></i>
+                <span>Upload Syllabus</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">
+                Welcome back, {{ session.get('username', 'User') }}! 👋
+            </h1>
+            <p class="dashboard-subtitle">
+                Access your AI-powered productivity tools and continue optimizing your workflow
+            </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">
+                    <i class="fas fa-file-alt" style="color: var(--primary);"></i>
+                </div>
+                <div style="font-size: 1.5rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">47</div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem;">Documents Generated</div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.5rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.5rem;">
+                    <i class="fas fa-robot" style="color: var(--secondary);"></i>
+                </div>
+                <div style="font-size: 1.5rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">156</div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem;">AI Interactions</div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">
+                    <i class="fas fa-clock" style="color: var(--accent);"></i>
+                </div>
+                <div style="font-size: 1.5rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">32h</div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem;">Time Saved</div>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">
+                    <i class="fas fa-chart-line" style="color: var(--primary);"></i>
+                </div>
+                <div style="font-size: 1.5rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">94%</div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem;">Efficiency Rate</div>
+            </div>
+        </div>
+
+        <!-- Feature Cards Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+            <!-- Generate Documents Card -->
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3 class="card-title">Generate Documents</h3>
+                <p class="card-description">
+                    Create comprehensive, AI-powered documents from any topic or requirement. Get professional content and detailed analysis instantly.
+                </p>
+                <a href="/notes" class="card-action">
+                    <i class="fas fa-plus"></i>
+                    Create Document
+                </a>
+            </div>
+
+            <!-- AI Assistant Card -->
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg, var(--secondary), var(--accent));">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="card-title">AI Assistant</h3>
+                <p class="card-description">
+                    Interact with our intelligent AI assistant for instant answers to complex questions. Get expert help with analysis and problem-solving 24/7.
+                </p>
+                <a href="/chats" class="card-action">
+                    <i class="fas fa-comment-dots"></i>
+                    Start Conversation
+                </a>
+            </div>
+
+            <!-- Upload & Process Card -->
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg, var(--accent), var(--primary));">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3 class="card-title">Upload & Process</h3>
+                <p class="card-description">
+                    Upload documents and data for AI-powered analysis. Let our system organize, analyze, and extract valuable insights automatically.
+                </p>
+                <a href="/syllabus_ask" class="card-action">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Upload Files
+                </a>
+            </div>
+
+            <!-- Content Library Card -->
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent));">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3 class="card-title">Content Library</h3>
+                <p class="card-description">
+                    Access our comprehensive knowledge base of professional content across industries and technical domains.
+                </p>
+                <a href="/syllabus-topics" class="card-action">
+                    <i class="fas fa-search"></i>
+                    Browse Library
+                </a>
+            </div>
+
+            <!-- Analytics Dashboard Card -->
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg, var(--secondary), var(--primary));">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3 class="card-title">Analytics Dashboard</h3>
+                <p class="card-description">
+                    Monitor your productivity metrics with detailed analytics, performance insights, and optimization recommendations.
+                </p>
+                <a href="/progress" class="card-action">
+                    <i class="fas fa-chart-bar"></i>
+                    View Analytics
+                </a>
+            </div>
+
+            <!-- Quick Actions Card -->
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg, var(--accent), var(--secondary));">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="card-title">Quick Actions</h3>
+                <p class="card-description">
+                    Access frequently used tools and features to streamline your workflow and boost productivity.
+                </p>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <a href="/notes" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        <i class="fas fa-plus"></i> New Doc
+                    </a>
+                    <a href="/chats" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        <i class="fas fa-robot"></i> AI Chat
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card" style="margin-top: 3rem;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div style="width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin: 0;">Recent Activity</h3>
+            </div>
+
+            <div style="space-y: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(37, 99, 235, 0.05); border-radius: 0.5rem; border-left: 3px solid var(--primary);">
+                    <div style="width: 2rem; height: 2rem; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <p style="font-weight: 500; color: var(--text-primary); margin: 0;">Generated comprehensive report on "Machine Learning Algorithms"</p>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0;">2 hours ago</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(34, 197, 94, 0.05); border-radius: 0.5rem; border-left: 3px solid var(--secondary);">
+                    <div style="width: 2rem; height: 2rem; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem;">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <p style="font-weight: 500; color: var(--text-primary); margin: 0;">AI consultation session on system architecture</p>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0;">5 hours ago</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(99, 102, 241, 0.05); border-radius: 0.5rem; border-left: 3px solid var(--accent);">
+                    <div style="width: 2rem; height: 2rem; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem;">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <p style="font-weight: 500; color: var(--text-primary); margin: 0;">Completed productivity analytics review</p>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0;">1 day ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Sidebar toggle functionality
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !sidebarToggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // Highlight active sidebar link
+        const currentPath = window.location.pathname;
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+        // Add hover animations to cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Generate Notes -->
+                <div class="dashboard-card" onclick="window.location.href='/notes'">
+                    <div class="card-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="card-title">Generate Notes</h3>
+                    <p class="card-description">Create structured study notes for any subject and topic using AI</p>
+                </div>
+
+                <!-- AI Chat -->
+                <div class="dashboard-card" onclick="window.location.href='/chats'">
+                    <div class="card-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="card-title">AI Chat</h3>
+                    <p class="card-description">Ask unlimited doubts and get instant AI explanations</p>
+                </div>
+
+                <!-- Upload Syllabus -->
+                <div class="dashboard-card" onclick="window.location.href='/notes'">
+                    <div class="card-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="card-title">Upload Syllabus</h3>
+                    <p class="card-description">Upload syllabus images and generate custom study material</p>
+                </div>
+
+                <!-- Browse Topics -->
+                <div class="dashboard-card" onclick="window.location.href='/syllabus-topics'">
+                    <div class="card-icon">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <h3 class="card-title">Browse Topics</h3>
+                    <p class="card-description">Explore syllabus topics and generate notes instantly</p>
+                </div>
+
+                <!-- Progress Tracking -->
+                <div class="dashboard-card" onclick="window.location.href='/progress'">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="card-title">Progress Tracking</h3>
+                    <p class="card-description">Monitor your learning performance and study consistency</p>
+                </div>
+
+                <!-- My Study Stats -->
+                <div class="dashboard-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="card-title">My Study Stats</h3>
+                    <div class="card-description" id="stats-content">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div class="spinner" style="width: 16px; height: 16px; border: 2px solid var(--border); border-top: 2px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                            Loading stats...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadDashboardStats() {
+            try {
+                const resp = await fetch('/api/progress');
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.error || 'unknown');
+
+                document.getElementById('stats-content').innerHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.875rem; color: var(--text-secondary);">Total Notes:</span>
+                            <span style="font-weight: 600; color: var(--primary);">${data.total_notes || 0}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.875rem; color: var(--text-secondary);">Doubts Asked:</span>
+                            <span style="font-weight: 600; color: var(--primary);">${data.doubts_asked || 0}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.875rem; color: var(--text-secondary);">Study Streak:</span>
+                            <span style="font-weight: 600; color: var(--accent);">${data.streak || 0} days</span>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                document.getElementById('stats-content').innerHTML = `
+                    <div style="color: var(--text-muted); font-size: 0.875rem;">
+                        Could not load stats
+                    </div>
+                `;
+                console.error('Could not load stats', err);
+            }
+        }
+
+        // Add click handlers for cards
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            if (!card.onclick) {
+                card.style.cursor = 'pointer';
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', loadDashboardStats);
+    </script>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
