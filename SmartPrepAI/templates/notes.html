@@ -29,7 +29,7 @@
                 <a href="/progress" class="nav-link">
                     <i class="fas fa-chart-line"></i> Progress
                 </a>
-                <a href="/chats" class="nav-link">
+                <a href="/chat" class="nav-link">
                     <i class="fas fa-comments"></i> Chat
                 </a>
                 <a href="/logout" class="nav-link logout">
@@ -162,7 +162,7 @@
                         </div>
                         <div>
                             <h4 style="font-weight: 600; color: var(--text-primary); margin: 0 0 0.25rem 0;">Smart Syllabus Upload</h4>
-                            <p style="color: var(--text-secondary); margin: 0; font-size: 0.875rem;">Take a photo of your course syllabus or upload an image. The AI will extract text and generate detailed notes based on it.</p>
+                            <p style="color: var(--text-secondary); margin: 0; font-size: 0.875rem;">Upload photos of your syllabus, PDF documents, or text files. AI will extract content and generate comprehensive study notes.</p>
                         </div>
                     </div>
                 </div>
@@ -184,8 +184,8 @@
 
                     <div class="form-group">
                         <label class="form-label" for="syllabus-image">
-                            <i class="fas fa-image" style="margin-right: 0.5rem; color: var(--secondary);"></i>
-                            Upload Syllabus Photo
+                            <i class="fas fa-file-upload" style="margin-right: 0.5rem; color: var(--secondary);"></i>
+                            Upload Syllabus Files
                         </label>
                         <div id="upload-area" class="upload-area" onclick="document.getElementById('syllabus-image').click()">
                             <div class="upload-icon">
@@ -194,18 +194,58 @@
                             <div class="upload-text">
                                 <strong>Click to upload or drag and drop</strong>
                                 <br>
-                                <small>PNG, JPG, GIF up to 10MB</small>
+                                <small>Photos (JPG, PNG, GIF), PDFs, Text files (TXT, MD) - up to 10MB</small>
                             </div>
                             <div id="file-info" style="margin-top: 1rem; color: var(--primary); font-weight: 500;"></div>
-                            <input type="file" id="syllabus-image" name="syllabus_image" accept="image/*" style="display: none;">
+                            <input type="file" id="syllabus-image" name="syllabus_image" accept=".jpg,.jpeg,.png,.gif,.pdf,.txt,.md,image/*,.pdf,.txt,.md" style="display: none;">
+                        </div>
+
+                        <!-- File Type Guide -->
+                        <div style="margin-top: 1rem; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                            <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.75rem;">
+                                <i class="fas fa-info-circle" style="margin-right: 0.5rem; color: var(--accent);"></i>
+                                Supported File Types:
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: rgba(37, 99, 235, 0.1); border-radius: 0.375rem;">
+                                    <i class="fas fa-camera" style="color: var(--primary);"></i>
+                                    <span style="font-size: 0.75rem; color: var(--text-primary);">Photos</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: rgba(239, 68, 68, 0.1); border-radius: 0.375rem;">
+                                    <i class="fas fa-file-pdf" style="color: var(--error);"></i>
+                                    <span style="font-size: 0.75rem; color: var(--text-primary);">PDFs</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: rgba(34, 197, 94, 0.1); border-radius: 0.375rem;">
+                                    <i class="fas fa-file-alt" style="color: var(--secondary);"></i>
+                                    <span style="font-size: 0.75rem; color: var(--text-primary);">Text Files</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Tips -->
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.05)); border-radius: 0.5rem; border: 1px solid rgba(251, 191, 36, 0.2);">
+                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <div style="width: 24px; height: 24px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; flex-shrink: 0; margin-top: 0.125rem;">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h5 style="font-weight: 600; color: #d97706; margin: 0 0 0.5rem 0; font-size: 0.875rem;">📸 Upload Tips for Best Results:</h5>
+                                <ul style="color: var(--text-secondary); font-size: 0.75rem; margin: 0; padding-left: 1rem; line-height: 1.5;">
+                                    <li><strong>Photos:</strong> Take clear, well-lit photos of your syllabus pages</li>
+                                    <li><strong>PDFs:</strong> Upload scanned documents or digital syllabi directly</li>
+                                    <li><strong>Text Files:</strong> Copy syllabus content into .txt or .md files</li>
+                                    <li><strong>Quality:</strong> Ensure text is readable and images are not blurry</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
 
                     <div style="display: flex; gap: 1rem; margin-top: 2.5rem;">
                         <button type="submit" id="upload-btn" class="btn btn-secondary btn-full" disabled style="position: relative; overflow: hidden;">
                             <span style="position: relative; z-index: 2;">
-                                <i class="fas fa-wand-magic-sparkles" style="margin-right: 0.5rem;"></i>
-                                Generate from Image
+                                <i class="fas fa-brain" style="margin-right: 0.5rem;"></i>
+                                Generate Notes from File
                             </span>
                         </button>
                     </div>
@@ -221,7 +261,7 @@
                     <i class="fas fa-search" style="margin-right: 0.5rem;"></i>
                     Browse Topics
                 </a>
-                <a href="/chats" class="btn" style="background: rgba(34, 197, 94, 0.1); color: var(--secondary); border: 1px solid rgba(34, 197, 94, 0.2);">
+                <a href="/chat" class="btn" style="background: rgba(34, 197, 94, 0.1); color: var(--secondary); border: 1px solid rgba(34, 197, 94, 0.2);">
                     <i class="fas fa-comments" style="margin-right: 0.5rem;"></i>
                     Ask AI Tutor
                 </a>
@@ -285,15 +325,11 @@
         });
 
         function highlight(e) {
-            uploadArea.style.borderColor = 'var(--primary)';
-            uploadArea.style.background = 'linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.05))';
-            uploadArea.style.transform = 'scale(1.02)';
+            uploadArea.classList.add('dragover');
         }
 
         function unhighlight(e) {
-            uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.18)';
-            uploadArea.style.background = 'rgba(255, 255, 255, 0.5)';
-            uploadArea.style.transform = 'scale(1)';
+            uploadArea.classList.remove('dragover');
         }
 
         uploadArea.addEventListener('drop', handleDrop, false);
@@ -316,15 +352,52 @@
 
         function updateFileInfo(file) {
             const fileSize = (file.size / 1024 / 1024).toFixed(2);
+            const fileExtension = file.name.split('.').pop().toLowerCase();
+
+            // Determine file type and icon
+            let fileIcon = 'fa-file';
+            let fileTypeColor = 'var(--primary)';
+            let fileTypeText = 'File';
+
+            if (['jpg', 'jpeg', 'png', 'gif'].includes(fileExtension)) {
+                fileIcon = 'fa-file-image';
+                fileTypeColor = 'var(--primary)';
+                fileTypeText = 'Image';
+            } else if (fileExtension === 'pdf') {
+                fileIcon = 'fa-file-pdf';
+                fileTypeColor = '#dc2626';
+                fileTypeText = 'PDF';
+            } else if (['txt', 'md'].includes(fileExtension)) {
+                fileIcon = 'fa-file-alt';
+                fileTypeColor = 'var(--secondary)';
+                fileTypeText = 'Text';
+            }
+
             fileInfo.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-file-image" style="color: var(--secondary);"></i>
-                    <span>${file.name}</span>
-                    <span style="color: var(--text-muted); font-size: 0.75rem;">(${fileSize} MB)</span>
+                <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: rgba(255, 255, 255, 0.05); border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div style="width: 32px; height: 32px; background: ${fileTypeColor}20; border-radius: 0.375rem; display: flex; align-items: center; justify-content: center; color: ${fileTypeColor};">
+                        <i class="fas ${fileIcon}"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--text-primary); font-size: 0.875rem;">${file.name}</div>
+                        <div style="color: var(--text-muted); font-size: 0.75rem;">
+                            <span style="color: ${fileTypeColor}; font-weight: 500;">${fileTypeText}</span> • ${fileSize} MB
+                        </div>
+                    </div>
+                    <button type="button" onclick="removeFile()" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0.25rem; border-radius: 0.25rem; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--error)'" onmouseout="this.style.background='none'; this.style.color='var(--text-muted)'">
+                        <i class="fas fa-times"></i>
+                    </button>
                 </div>
             `;
             uploadBtn.disabled = false;
             uploadBtn.style.background = 'linear-gradient(135deg, var(--secondary), var(--secondary-hover))';
+        }
+
+        function removeFile() {
+            fileInput.value = '';
+            fileInfo.innerHTML = '';
+            uploadBtn.disabled = true;
+            uploadBtn.style.background = 'rgba(255, 255, 255, 0.2)';
         }
 
         // Form submission animation
@@ -352,5 +425,93 @@
             }
         });
     </script>
+
+    <style>
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area:hover {
+            border-color: var(--secondary);
+            background: rgba(34, 197, 94, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.15);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--secondary);
+            background: rgba(34, 197, 94, 0.1);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover .upload-icon {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .upload-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-text small {
+            color: var(--text-muted);
+        }
+
+        /* File type guide styling */
+        .file-type-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .file-type-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.375rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .file-type-item i {
+            width: 16px;
+            text-align: center;
+        }
+
+        /* Enhanced mobile responsiveness */
+        @media (max-width: 768px) {
+            .upload-area {
+                padding: 1.5rem 1rem;
+            }
+
+            .upload-icon {
+                font-size: 2.5rem;
+            }
+
+            .file-type-guide {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </body>
 </html>

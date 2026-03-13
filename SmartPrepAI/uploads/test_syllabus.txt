@@ -1,0 +1,22 @@
+Data Structures Syllabus
+
+Chapter 1: Introduction to Data Structures
+- Definition and importance of data structures
+- Types of data structures: linear and non-linear
+- Abstract Data Types (ADT)
+
+Chapter 2: Arrays and Linked Lists
+- Array operations: insertion, deletion, traversal
+- Linked list types: singly, doubly, circular
+- Comparison between arrays and linked lists
+
+Chapter 3: Stacks and Queues
+- Stack operations: push, pop, peek
+- Queue operations: enqueue, dequeue
+- Applications: expression evaluation, job scheduling
+
+Chapter 4: Trees and Graphs
+- Binary trees, BST, AVL trees
+- Tree traversals: inorder, preorder, postorder
+- Graph representations: adjacency matrix, list
+- Graph algorithms: DFS, BFS, shortest path

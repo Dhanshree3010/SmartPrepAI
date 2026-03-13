@@ -7,6 +7,457 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Auth Page Styles */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="60" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="30" cy="70" r="2.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .auth-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-branding {
+            text-align: center;
+            color: white;
+            max-width: 400px;
+        }
+
+        .brand-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            font-size: 2rem;
+        }
+
+        .brand-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .brand-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-item i {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .auth-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-form-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .auth-error {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-label i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper.focused {
+            transform: translateY(-2px);
+        }
+
+        .input-wrapper.valid .form-input {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .input-wrapper.invalid .form-input {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--text-primary);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: color 0.2s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkmark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .checkmark.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .checkmark.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .forgot-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-btn.primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .auth-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .auth-btn.primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-loader {
+            display: none;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .auth-divider span {
+            background: white;
+            padding: 0 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            background: white;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .social-btn.google:hover {
+            border-color: #ea4335;
+            background: rgba(234, 67, 53, 0.05);
+        }
+
+        .social-btn.github:hover {
+            border-color: #333;
+            background: rgba(51, 51, 51, 0.05);
+        }
+
+        .social-btn.microsoft:hover {
+            border-color: #0078d4;
+            background: rgba(0, 120, 212, 0.05);
+        }
+
+        .auth-footer {
+            text-align: center;
+        }
+
+        .auth-footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .auth-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .auth-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(120deg); }
+            66% { transform: translateY(5px) rotate(240deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+
+            .auth-left {
+                padding: 2rem 1rem;
+            }
+
+            .auth-right {
+                padding: 2rem 1rem;
+            }
+
+            .brand-features {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+
+            .feature-item {
+                flex: 1;
+                min-width: 200px;
+            }
+
+            .social-login {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-title {
+                font-size: 1.75rem;
+            }
+
+            .brand-title {
+                font-size: 2rem;
+            }
+
+            .feature-item {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -28,116 +479,139 @@
     </nav>
 
     <!-- Login Form Container -->
-    <div class="form-container" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); position: relative; overflow: hidden;">
-        <!-- Background Shapes -->
-        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; z-index: 1;">
-            <div style="position: absolute; width: 300px; height: 300px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; top: 10%; left: 10%; animation: float 6s ease-in-out infinite;"></div>
-            <div style="position: absolute; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; top: 60%; right: 10%; animation: float 8s ease-in-out infinite; animation-delay: 2s;"></div>
-            <div style="position: absolute; width: 150px; height: 150px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; bottom: 20%; left: 20%; animation: float 7s ease-in-out infinite; animation-delay: 4s;"></div>
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-left">
+            <div class="auth-branding">
+                <div class="brand-logo">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1 class="brand-title">SmartPrep AI</h1>
+                <p class="brand-subtitle">AI-Powered Productivity Assistant</p>
+                <div class="brand-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Smart Document Generation</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Intelligent AI Assistant</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Advanced Analytics</span>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="form-card" style="position: relative; z-index: 2; max-width: 450px;">
-            <div class="form-header">
-                <div style="text-align: center; margin-bottom: 2rem;">
-                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);">
-                        <i class="fas fa-brain" style="font-size: 2rem; color: white;"></i>
+        <!-- Right Side - Login Form -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-header">
+                    <h2 class="auth-title">Welcome Back! 👋</h2>
+                    <p class="auth-subtitle">Sign in to access your AI-powered productivity tools</p>
+                </div>
+
+                {% if error %}
+                    <div class="auth-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>{{ error }}</span>
                     </div>
-                </div>
-                <h1 class="form-title">Welcome Back! 👋</h1>
-                <p class="form-subtitle">Sign in to access your AI-powered productivity tools</p>
-            </div>
+                {% endif %}
 
-            {% if error %}
-                <div style="background: rgba(239, 68, 68, 0.1); color: #dc2626; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; border: 1px solid rgba(239, 68, 68, 0.2); font-size: 0.875rem; backdrop-filter: blur(10px);">
-                    <i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;"></i>
-                    {{ error }}
-                </div>
-            {% endif %}
-
-            <form method="POST" style="animation: fadeInUp 0.8s ease-out;">
-                <div class="form-group">
-                    <label class="form-label" for="username">
-                        <i class="fas fa-user" style="margin-right: 0.5rem; color: var(--primary);"></i>
-                        Username
-                    </label>
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        class="form-input"
-                        placeholder="Enter your username"
-                        required
-                        value="{{ request.form.username if request.form.username else '' }}"
-                        style="transition: all 0.3s ease;"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="password">
-                        <i class="fas fa-lock" style="margin-right: 0.5rem; color: var(--primary);"></i>
-                        Password
-                    </label>
-                    <div style="position: relative;">
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            class="form-input"
-                            placeholder="Enter your password"
-                            required
-                            style="padding-right: 3rem; transition: all 0.3s ease;"
-                        >
-                        <button
-                            type="button"
-                            onclick="togglePassword()"
-                            style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0.25rem; transition: color 0.2s ease;"
-                            onmouseover="this.style.color = 'var(--primary)'"
-                            onmouseout="this.style.color = 'var(--text-muted)'"
-                        >
-                            <i id="password-icon" class="fas fa-eye"></i>
-                        </button>
+                <form method="POST" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="username">
+                            <i class="fas fa-user"></i>
+                            Username
+                        </label>
+                        <div class="input-wrapper">
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                class="form-input"
+                                placeholder="Enter your username"
+                                required
+                                value="{{ request.form.username if request.form.username else '' }}"
+                                autocomplete="username"
+                            >
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
                     </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="input-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-input"
+                                placeholder="Enter your password"
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword()"
+                                aria-label="Toggle password visibility"
+                            >
+                                <i id="password-icon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-btn primary">
+                        <span class="btn-text">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </span>
+                        <div class="btn-loader" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>or continue with</span>
                 </div>
 
-                <div style="margin-bottom: 1.5rem;">
-                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); cursor: pointer;">
-                        <input type="checkbox" id="remember" name="remember" style="accent-color: var(--primary);">
-                        <span>Remember me</span>
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-full" style="position: relative; overflow: hidden;">
-                    <span style="position: relative; z-index: 2;">
-                        <i class="fas fa-sign-in-alt" style="margin-right: 0.5rem;"></i>
-                        Sign In to SmartPrep AI
-                    </span>
-                </button>
-            </form>
-
-            <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
-                    Don't have an account?
-                    <a href="/register" style="color: var(--secondary); text-decoration: none; font-weight: 600; transition: color 0.2s ease;" onmouseover="this.style.color = '#16a34a'" onmouseout="this.style.color = 'var(--secondary)'">
-                        Create one here
-                    </a>
-                </p>
-
-                <div style="display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0;">
-                    <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.2);"></div>
-                    <span style="color: rgba(255, 255, 255, 0.6); font-size: 0.875rem;">or</span>
-                    <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.2);"></div>
-                </div>
-
-                <div style="display: flex; gap: 1rem; justify-content: center;">
-                    <button style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; background: rgba(255, 255, 255, 0.1); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; backdrop-filter: blur(10px);" onmouseover="this.style.background = 'rgba(255, 255, 255, 0.2)'; this.style.transform = 'scale(1.05)'" onmouseout="this.style.background = 'rgba(255, 255, 255, 0.1)'; this.style.transform = 'scale(1)'">
+                <div class="social-login">
+                    <button class="social-btn google" onclick="loginWithGoogle()">
                         <i class="fab fa-google"></i>
+                        <span>Google</span>
                     </button>
-                    <button style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; background: rgba(255, 255, 255, 0.1); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; backdrop-filter: blur(10px);" onmouseover="this.style.background = 'rgba(255, 255, 255, 0.2)'; this.style.transform = 'scale(1.05)'" onmouseout="this.style.background = 'rgba(255, 255, 255, 0.1)'; this.style.transform = 'scale(1)'">
+                    <button class="social-btn github" onclick="loginWithGithub()">
                         <i class="fab fa-github"></i>
+                        <span>GitHub</span>
                     </button>
-                    <button style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; background: rgba(255, 255, 255, 0.1); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; backdrop-filter: blur(10px);" onmouseover="this.style.background = 'rgba(255, 255, 255, 0.2)'; this.style.transform = 'scale(1.05)'" onmouseout="this.style.background = 'rgba(255, 255, 255, 0.1)'; this.style.transform = 'scale(1)'">
+                    <button class="social-btn microsoft" onclick="loginWithMicrosoft()">
                         <i class="fab fa-microsoft"></i>
+                        <span>Microsoft</span>
                     </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Don't have an account?
+                        <a href="/register" class="auth-link">Create one here</a>
+                    </p>
                 </div>
             </div>
         </div>
@@ -182,6 +656,76 @@
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
             }, 3000);
+        });
+
+        // Social login functions (placeholders)
+        function loginWithGoogle() {
+            alert('Google login integration coming soon!');
+        }
+
+        function loginWithGithub() {
+            alert('GitHub login integration coming soon!');
+        }
+
+        function loginWithMicrosoft() {
+            alert('Microsoft login integration coming soon!');
+        }
+
+        // Enhanced form validation and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.form-input');
+
+            // Input focus animations
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('focused');
+                    validateInput(this);
+                });
+
+                input.addEventListener('input', function() {
+                    validateInput(this);
+                });
+            });
+
+            // Real-time validation
+            function validateInput(input) {
+                const value = input.value.trim();
+                const wrapper = input.parentElement;
+
+                // Remove existing validation classes
+                wrapper.classList.remove('valid', 'invalid');
+
+                if (value.length > 0) {
+                    if (input.type === 'password' && value.length < 6) {
+                        wrapper.classList.add('invalid');
+                    } else {
+                        wrapper.classList.add('valid');
+                    }
+                }
+            }
+
+            // Checkbox styling
+            const checkbox = document.getElementById('remember');
+            const checkmark = document.querySelector('.checkmark');
+
+            if (checkbox && checkmark) {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        checkmark.classList.add('checked');
+                    } else {
+                        checkmark.classList.remove('checked');
+                    }
+                });
+            }
+        });
+
+        // Add smooth animations on page load
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
         });
     </script>
 </body>

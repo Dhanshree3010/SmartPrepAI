@@ -45,7 +45,7 @@ app.secret_key = os.environ.get("FLASK_SECRET", "smartprep_secret_key")
 
 # File upload configuration
 UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), 'uploads')
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'pdf'}
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'pdf', 'txt', 'md'}
 MAX_FILE_SIZE = 10 * 1024 * 1024  # 10MB
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -132,6 +132,17 @@ def init_db():
             percent_complete INTEGER DEFAULT 0,
             last_viewed TIMESTAMP,
             FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+    # syllabus_notes: stores pre-populated syllabus content for quick lookup
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS syllabus_notes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            topic TEXT NOT NULL UNIQUE,
+            content TEXT NOT NULL,
+            subject TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
     conn.commit()
@@ -336,9 +347,26 @@ def expand_notes_with_ai(topic: str, base_content: str = ""):
     # Try cloud API first for higher quality
     if cloud_available and model:
         try:
-            prompt = f"""Create detailed, comprehensive study notes for engineering students on the topic: {topic}
+            if base_content and len(base_content) > 50:
+                # We have extracted content, generate notes based on it
+                prompt = f"""Create comprehensive study notes for engineering students based on the following syllabus content:
 
-{"Base information to expand: " + base_content if base_content else ""}
+{base_content}
+
+Topic: {topic}
+
+Generate detailed, structured study notes that cover:
+1. DEFINITION & OVERVIEW - Clear explanation of the topic
+2. KEY CONCEPTS - Main ideas from the syllabus content
+3. DETAILED EXPLANATIONS - Expand on each concept with examples
+4. FORMULAS & TECHNICAL DETAILS - Any equations or specifications mentioned
+5. APPLICATIONS - Real-world uses and examples
+6. IMPORTANT POINTS - Key takeaways and exam tips
+
+Format with clear headers and comprehensive explanations suitable for exam preparation."""
+            else:
+                # No base content, generate from topic only
+                prompt = f"""Create detailed, comprehensive study notes for engineering students on the topic: {topic}
 
 Generate complete notes with these sections:
 1. DEFINITION & OVERVIEW - Clear definition with context
@@ -367,7 +395,7 @@ Use structured formatting with sections clearly marked."""
     
     # Fallback to local generator
     try:
-        local_result = local_generator.generate_notes(topic)
+        local_result = local_generator.generate_notes(topic, syllabus_text=base_content)
         print(f"[✓] Local generator used for: {topic}")
         return local_result
     except Exception as e:
@@ -426,6 +454,7 @@ def notes():
         
         # Process image if uploaded
         ocr_text = None
+        extracted_content = None
         if syllabus_image and allowed_file(syllabus_image.filename):
             # save copy of the uploaded file (optional debugging/inspection)
             filename = secure_filename(syllabus_image.filename)
@@ -436,33 +465,54 @@ def notes():
             except Exception as e:
                 print(f"[DEBUG] Could not save uploaded file: {e}")
 
-            # try to extract text via OCR (images only)
-            extracted = extract_text_from_image(syllabus_image)
-            if extracted:
-                ocr_text = extracted
-                print(f"[DEBUG] OCR produced {len(ocr_text)} characters")
-            else:
-                # if PDF, try simple text extraction using PyPDF2
-                if filename.lower().endswith('.pdf'):
-                    try:
-                        import PyPDF2
-                        syllabus_image.stream.seek(0)
-                        reader = PyPDF2.PdfReader(syllabus_image.stream)
-                        pages = []
-                        for p in reader.pages:
-                            txt = p.extract_text() or ''
-                            pages.append(txt)
-                        pdf_text = '\n'.join(pages).strip()
-                        if pdf_text:
-                            ocr_text = pdf_text
-                            print(f"[DEBUG] Extracted {len(ocr_text)} chars from PDF")
-                    except Exception as e:
-                        print(f"[DEBUG] PDF text extraction failed: {e}")
+            # Try to extract text based on file type
+            if filename.lower().endswith(('.png', '.jpg', '.jpeg', '.gif')):
+                # Image file - use OCR
+                extracted = extract_text_from_image(syllabus_image)
+                if extracted and len(extracted.strip()) > 10:  # Minimum meaningful content
+                    ocr_text = extracted
+                    extracted_content = f"OCR extracted from image '{filename}':\n\n{ocr_text}"
+                    print(f"[✓] OCR extracted {len(ocr_text)} characters from image")
+                else:
+                    print(f"[WARN] OCR failed or produced insufficient text from image")
+            elif filename.lower().endswith('.pdf'):
+                # PDF file - extract text
+                try:
+                    import PyPDF2
+                    syllabus_image.stream.seek(0)
+                    reader = PyPDF2.PdfReader(syllabus_image.stream)
+                    pages = []
+                    for p in reader.pages:
+                        txt = p.extract_text() or ''
+                        pages.append(txt)
+                    pdf_text = '\n'.join(pages).strip()
+                    if pdf_text and len(pdf_text) > 10:
+                        ocr_text = pdf_text
+                        extracted_content = f"PDF content from '{filename}':\n\n{ocr_text}"
+                        print(f"[✓] Extracted {len(ocr_text)} chars from PDF")
+                    else:
+                        print(f"[WARN] PDF extraction produced insufficient text")
+                except Exception as e:
+                    print(f"[WARN] PDF text extraction failed: {e}")
+            elif filename.lower().endswith(('.txt', '.md')):
+                # Text file - read directly
+                try:
+                    syllabus_image.stream.seek(0)
+                    text_content = syllabus_image.stream.read().decode('utf-8', errors='ignore')
+                    if text_content and len(text_content.strip()) > 10:
+                        ocr_text = text_content
+                        extracted_content = f"Text file content from '{filename}':\n\n{ocr_text}"
+                        print(f"[✓] Read {len(ocr_text)} chars from text file")
+                    else:
+                        print(f"[WARN] Text file is empty or too short")
+                except Exception as e:
+                    print(f"[WARN] Text file reading failed: {e}")
 
-                # final fallback message to user
-                if not ocr_text:
-                    ocr_text = f"[Unable to extract text from uploaded file: {filename}.\n" \
-                               "Please ensure it is a clear image or try typing the topic manually.]"
+            # final fallback message to user
+            if not ocr_text:
+                ocr_text = f"[Unable to extract meaningful text from uploaded file: {filename}.\n" \
+                           "The file may be corrupted, contain only images without text, or be in an unsupported format.\n" \
+                           "Please try uploading a clear image with readable text, a PDF document, or a text file.]"
         
         # Attempt to reuse existing notes from syllabus database if available
         generated_notes = None
@@ -471,14 +521,16 @@ def notes():
             if db_result:
                 # Found in database but expand it with AI for comprehensive notes
                 _, db_content, _ = db_result
+                base_content = db_content
                 print(f"[DEBUG] Found in DB: '{final_topic}', expanding with AI...")
-                # Expand the database content with AI
-                generated_notes = expand_notes_with_ai(final_topic, db_content)
-                print(f"[DEBUG] Expanded notes: {len(generated_notes)} chars")
             else:
-                # Not in database, generate comprehensive notes
-                generated_notes = expand_notes_with_ai(final_topic, "")
-                print(f"[DEBUG] Generated comprehensive notes for '{final_topic}': {len(generated_notes)} chars")
+                # Not in database, use extracted content if available
+                base_content = extracted_content if extracted_content else ""
+                print(f"[DEBUG] {'Using extracted content' if extracted_content else 'No base content'}, generating comprehensive notes for '{final_topic}'")
+            
+            # Expand the content with AI
+            generated_notes = expand_notes_with_ai(final_topic, base_content)
+            print(f"[DEBUG] Generated/expanded notes: {len(generated_notes)} chars")
         except Exception as e:
             print(f"[DEBUG] Generator error: {e}")
             generated_notes = f"Error generating notes: {str(e)}"
@@ -962,6 +1014,16 @@ def syllabus_topics():
                              topics_by_subject={},
                              error=str(e))
 
+@app.route("/chats")
+def chats_redirect():
+    """Legacy route redirect from /chats to /chat."""
+    return redirect(url_for("chat"))
+
+@app.route("/syllabus_ask")
+def syllabus_ask_redirect():
+    """Legacy route redirect from /syllabus_ask to /syllabus-ask."""
+    return redirect(url_for("syllabus_ask"))
+
 @app.route("/chat", methods=["GET", "POST"])
 def chat():
     """Chat with AI interface - provides detailed answers to student questions."""
@@ -969,6 +1031,16 @@ def chat():
         return redirect(url_for("login"))
     
     chat_history = []
+    
+    # Handle clear chat request
+    if request.args.get("clear") == "1":
+        # Clear any stored chat history if needed (currently session-based)
+        session.pop("chat_history", None)
+        return redirect(url_for("chat"))
+    
+    # Load chat history from session if available
+    if "chat_history" in session:
+        chat_history = session["chat_history"]
     
     if request.method == "POST":
         user_message = request.form.get("message", "").strip()
@@ -1034,6 +1106,9 @@ IMPORTANT: Give thorough, educational answers - NOT short or superficial respons
             
             if ai_response:
                 chat_history.append(("ai", ai_response))
+    
+    # Store chat history in session
+    session["chat_history"] = chat_history
     
     return render_template("chats.html", chat_history=chat_history, user=session.get("username"))
 

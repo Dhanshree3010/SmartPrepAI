@@ -29,7 +29,7 @@
                 <a href="/progress" class="nav-link">
                     <i class="fas fa-chart-line"></i> Progress
                 </a>
-                <a href="/chats" class="nav-link active">
+                <a href="/chat" class="nav-link active">
                     <i class="fas fa-comments"></i> Chat
                 </a>
                 <a href="/logout" class="nav-link logout">
@@ -322,7 +322,7 @@
         function clearChat() {
             if (confirm('Are you sure you want to clear the chat history?')) {
                 // This would need to be implemented on the backend
-                window.location.href = '/chats?clear=1';
+                window.location.href = '/chat?clear=1';
             }
         }
 
